@@ -484,7 +484,7 @@ const appsData = [
 
 /* ---------- ACADEMIC & RESEARCH TIMELINE (newest first) ---------- */
 const journeyData = [
-  { years: '2026 – Present', org: 'IISc Bangalore', role: 'M.Tech Scholar, Materials Engineering', detail: 'Placement Representative for the cohort.' },
+  { years: '2026 – Present', org: 'IISc Bangalore', role: 'M.Tech Scholar, Materials Engineering', detail: '' },
   { years: 'Jan 2026 – Jul 2026', org: 'CeNSE, IISc Bangalore', role: 'Project Associate I · Prof. Prosenjit Sen', detail: 'Green synthesis and characterization of UiO-66 Metal-Organic Frameworks (MOFs) for sensing and micro-device applications.' },
   { years: '2021 – 2025', org: 'IIT Kanpur', role: 'B.Tech, Materials Science and Engineering', detail: 'Secretary, Materials Society (MatSoc).' }
 ];
@@ -609,7 +609,7 @@ $('#appsGrid').innerHTML = appsData.map(a => `
     <div class="acts">${linkBtn(a.links && a.links.live, 'Launch App', 'pri')}${linkBtn(a.links && a.links.github, 'GitHub', 'ghost')}</div>
   </article>`).join('');
 
-$('#journey').innerHTML = journeyData.map(j => `<li><span class="yr">${esc(j.years)}</span><h4>${esc(j.org)}</h4><p class="rl">${esc(j.role)}</p><p>${esc(j.detail)}</p></li>`).join('');
+$('#journey').innerHTML = journeyData.map(j => `<li><span class="yr">${esc(j.years)}</span><h4>${esc(j.org)}</h4><p class="rl">${esc(j.role)}</p>${j.detail ? `<p>${esc(j.detail)}</p>` : ''}</li>`).join('');
 $('#projects').innerHTML = projectsData.map(p => `
   <article class="card proj sd" style="grid-column:span 7;--ca:${esc(p.accent)}">
     <div class="viz">${ART[p.viz] ? ART[p.viz]() : ''}</div>
