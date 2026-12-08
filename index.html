@@ -97,7 +97,7 @@ h1{font:700 clamp(52px,9.4vw,128px)/.94 var(--fd);letter-spacing:-.045em;margin:
 .readout span:first-child{color:var(--ink)}
 .readout span:first-child::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 2s infinite}
 .cue{position:absolute;left:50%;bottom:26px;translate:-50% 0;font:13px var(--fm);color:var(--dim);z-index:1}
-.portrait{position:absolute;right:max(8vw,16px);bottom:0;height:min(84svh,760px);aspect-ratio:425/717;margin:0;pointer-events:none}
+.portrait{position:absolute;right:max(3vw,16px);bottom:0;height:min(78svh,660px);aspect-ratio:992/1077;margin:0;pointer-events:none}
 .portrait::before{content:"";position:absolute;inset:6% 8% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(168,85,247,.32),rgba(56,189,248,.12) 60%,transparent);filter:blur(28px)}
 .portrait{filter:drop-shadow(-10px -4px 22px rgba(56,189,248,.28)) drop-shadow(10px -4px 22px rgba(168,85,247,.32))}
 .portrait img{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
@@ -105,12 +105,12 @@ h1{font:700 clamp(52px,9.4vw,128px)/.94 var(--fd);letter-spacing:-.045em;margin:
 @media(max-width:900px){
   .hero{flex-direction:column;align-items:stretch;justify-content:flex-end;padding:76px 0 64px}
   .hero::before{background:linear-gradient(180deg,transparent 30%,rgba(6,7,11,.6) 60%,rgba(6,7,11,.9) 90%)}
-  .portrait{position:relative;right:auto;height:auto;width:min(54vw,250px);align-self:center;margin-bottom:-28px}
+  .portrait{position:relative;right:auto;height:auto;width:min(72vw,320px);align-self:center;margin-bottom:-28px}
   .cue{display:none}
 }
 </style>
 <section class="hero" id="top" data-fx="0" data-fxo="1">
-  <figure class="portrait" id="portrait"><img src="img/profile.webp" alt="Priyanshu Bhatia in a dark suit, white shirt and navy tie, one hand in his pocket" width="425" height="717" fetchpriority="high"></figure>
+  <figure class="portrait" id="portrait"><img src="img/profile-headshot.webp" alt="Priyanshu Bhatia in a dark suit, white shirt and navy tie" width="992" height="1077" fetchpriority="high"></figure>
   <div class="wrap heroin">
     <div class="htxt">
       <p class="roles" id="roles">
@@ -900,7 +900,7 @@ function frame(now) {
   frontLon = -ry / D2R; frontLat = rx / D2R; frontLon = ((frontLon + 540) % 360) - 180;
   // framing: hero → right side; field notes → inside the globe window; otherwise centred
   let tx = W * .5, ty = H * .5, tu = Math.min(W, H) * .3;
-  if (curSec && curSec.id === 'top' && ptRect) { const r = ptRect; tx = r.left + r.width * .5; ty = r.top + r.height * .3; tu = Math.min(r.height * .34, W * .3, H * .3); }
+  if (curSec && curSec.id === 'top' && ptRect) { const r = ptRect; tx = r.left + r.width * .5; ty = r.top + r.height * .32; tu = Math.min(r.height * .4, W * .32, H * .32); }
   else if (curSec && curSec.id === 'field' && gwRect) { const r = gwRect; tx = r.left + r.width / 2; ty = r.top + r.height * .43; tu = Math.min(r.width, r.height) * (fly ? .42 : .25); }
   if (OX === 0) { OX = tx; OY = ty; U = tu; }
   const kf = Math.min(1, dt * 7); OX += (tx - OX) * kf; OY += (ty - OY) * kf; U += (tu - U) * kf;
