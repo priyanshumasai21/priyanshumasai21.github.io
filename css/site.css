@@ -33,7 +33,7 @@ kbd{font:600 12px/1 Poppins,sans-serif;padding:4px 7px;border-radius:6px;backgro
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* ---------- buttons ---------- */
-.btn{appearance:none;border:1px solid var(--line);background:rgba(20,16,22,.72);color:var(--sand);font:600 15px/1 Poppins,sans-serif;letter-spacing:.02em;padding:13px 20px;border-radius:12px;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;touch-action:manipulation;min-height:44px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;appearance:none;border:1px solid var(--line);background:rgba(20,16,22,.72);color:var(--sand);font:600 15px/1 Poppins,sans-serif;letter-spacing:.02em;padding:13px 20px;border-radius:12px;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;touch-action:manipulation;min-height:44px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .btn:hover{border-color:rgba(243,207,122,.55);background:rgba(36,28,30,.85)}
 .btn:active{transform:translateY(1px) scale(.99)}
 .btn-gold{background:var(--gold-grad);color:#1a0f02;border-color:#f8dc95;box-shadow:0 6px 24px rgba(217,154,43,.35),inset 0 1px 0 rgba(255,255,255,.55);text-shadow:0 1px 0 rgba(255,240,200,.5)}
