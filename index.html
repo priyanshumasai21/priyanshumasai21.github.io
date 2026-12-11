@@ -60,7 +60,7 @@
     <p class="subtitle">The Prince of Suryagarh</p>
     <p class="credit">Created by <b>Priyanshu Bhatia</b></p>
     <button class="btn btn-xl btn-gold play-main" type="button" data-play="continue">PLAY LATEST VERSION NOW <span aria-hidden="true">⚔️</span></button>
-    <p class="hero-meta"><span class="pill">v3.0</span> Prologue → Final Chapter · Android &amp; desktop browsers · No install needed</p>
+    <p class="hero-meta"><span class="pill">v3.1</span> Prologue → Final Chapter · Android &amp; desktop browsers · No install needed</p>
     <div class="quick">
       <button class="btn btn-ghost" type="button" data-scroll="#chapters">Select Chapter</button>
       <button class="btn btn-ghost" type="button" data-scroll="#controls">Controls &amp; Tutorial</button>
@@ -172,9 +172,10 @@
 
 <!-- ============ PLAY STAGE ============ -->
 <section class="stage hidden" id="stage" aria-label="WarSor game" aria-hidden="true">
+  <div class="stage-rot" id="stageRot">
   <div class="stage-bar" id="stageBar">
     <button class="sb" type="button" id="sbBack" aria-label="Back to the site"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none"/></svg><span>Site</span></button>
-    <span class="sb-title"><img src="media/emblem.svg" alt="" width="22" height="22">WarSor <em id="sbVer">v3.0</em></span>
+    <span class="sb-title"><img src="media/emblem.svg" alt="" width="22" height="22">WarSor <em id="sbVer">v3.1</em></span>
     <span class="sb-grow"></span>
     <div class="seg" role="radiogroup" aria-label="Graphics mode">
       <button type="button" role="radio" data-gfx="smooth">Smooth 60 FPS</button>
@@ -187,6 +188,7 @@
   <button class="bar-handle hidden" id="barHandle" type="button" aria-label="Show the game bar">⋯</button>
   <div class="stage-frame" id="stageFrame">
     <div class="stage-load" id="stageLoad"><img src="media/emblem.svg" alt="" width="96" height="96"><p>Forging the realm of Suryagarh…</p></div>
+  </div>
   </div>
 </section>
 

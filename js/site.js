@@ -243,7 +243,9 @@ function launch(mode = 'continue', arg) {
   pending = { mode, arg, t: Date.now() };
   stage.classList.remove('hidden'); stage.setAttribute('aria-hidden', 'false'); document.body.classList.add('playing'); $('#resumeChip').classList.add('hidden');
   if (location.hash !== '#play') history.pushState({ play: 1 }, '', '#play');
-  if (coarse && !document.fullscreenElement && stage.requestFullscreen) goFull(true);
+  if (coarse && !document.fullscreenElement && stage.requestFullscreen) goFull(true).then(() => setTimeout(fitStage, 350));
+  else if (coarse && isIOS && !navigator.standalone && !LS.get('warsor.iosTip')) { LS.set('warsor.iosTip', 1); setTimeout(() => toast('For full screen on iPhone: tap Share, then "Add to Home Screen"', 5200), 1200); }
+  fitStage(); $('#barHandle').classList.toggle('hidden', !coarse && !document.fullscreenElement);
   if (!iframe) {
     setGameCfg({ ...GFX[curGfx()] });
     iframe = document.createElement('iframe');
@@ -296,9 +298,24 @@ async function goFull(withLand) {
   try { if (!document.fullscreenElement) await stage.requestFullscreen({ navigationUI: 'hide' }); } catch (e) { if (!withLand) toast('Fullscreen is not available in this browser'); return; }
   if (withLand) { try { await screen.orientation.lock('landscape'); } catch (e) {} }
 }
+// ---- phones: always play sideways and edge to edge ----
+// Android Chrome: real fullscreen + a landscape orientation lock. Where the browser can't lock (iPhone Safari, some in-app browsers,
+// auto-rotate off), the stage itself is turned 90° and sized to the screen, so the game is laid out in landscape either way.
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let landTold = false;
+function fitStage() {
+  if (stage.classList.contains('hidden')) return;
+  const W = innerWidth, H = innerHeight, force = coarse && H > W;
+  stage.classList.toggle('force-land', force);
+  const rot = $('#stageRot');
+  if (force) { Object.assign(rot.style, { width: H + 'px', height: W + 'px', left: W + 'px', top: '0px' });
+    if (!landTold) { landTold = true; toast('Turn your phone sideways to play ⟲', 3500); } }
+  else ['width', 'height', 'left', 'top'].forEach(k => rot.style[k] = '');
+  if (coarse) stage.classList.add('immersive');
+}
 let barT = 0;
 function onFs() {
-  const fs = !!document.fullscreenElement; stage.classList.toggle('immersive', fs); $('#barHandle').classList.toggle('hidden', !fs);
+  const fs = !!document.fullscreenElement; stage.classList.toggle('immersive', fs || coarse); $('#barHandle').classList.toggle('hidden', !fs && !coarse); setTimeout(fitStage, 300);
   $('#sbFull').querySelector('span').textContent = fs ? 'Exit full' : 'Fullscreen';
 }
 function showBar() { stage.classList.add('bar-show'); clearTimeout(barT); barT = setTimeout(() => stage.classList.remove('bar-show'), 4000); }
@@ -321,6 +338,7 @@ function bind() {
   $('#sbMute').onclick = () => setMute(!site.mute);
   $('#barHandle').onclick = showBar;
   document.addEventListener('fullscreenchange', onFs);
+  addEventListener('resize', fitStage); if (screen.orientation) screen.orientation.addEventListener('change', () => setTimeout(fitStage, 250));
   $('#filmX').onclick = closeFilm; $('#dlgFilm').addEventListener('close', () => { const v = $('#filmV'); try { v.pause(); } catch (e) {} });
   $('#dlgFilm').addEventListener('click', e => { if (e.target === $('#dlgFilm')) closeFilm(); });
   addEventListener('hashchange', () => { if (location.hash === '#play') { if (stage.classList.contains('hidden')) launch(iframe ? 'resume' : 'continue'); } else minimize(true); });
