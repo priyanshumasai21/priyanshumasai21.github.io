@@ -1,0 +1,78 @@
+{
+ "name": "WarSor — The Prince of Suryagarh",
+ "short_name": "WarSor",
+ "description": "3D Indian mythological action RPG. Created by Priyanshu Bhatia.",
+ "id": "/",
+ "start_url": "./#play",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#07060a",
+ "theme_color": "#07060a",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "media/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "media/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "media/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "media/emblem.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "media/shots/w_ch2_forest.webp",
+   "sizes": "960x540",
+   "type": "image/webp",
+   "form_factor": "wide",
+   "label": "Dandaka Forest"
+  },
+  {
+   "src": "media/shots/w_ch8_river.webp",
+   "sizes": "960x540",
+   "type": "image/webp",
+   "form_factor": "wide",
+   "label": "The war-Rath at the Crimson River"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Continue campaign",
+   "url": "./#play",
+   "icons": [
+    {
+     "src": "media/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Select chapter",
+   "url": "./#chapters"
+  }
+ ]
+}

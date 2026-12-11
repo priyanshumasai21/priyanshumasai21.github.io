@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2c2"/><stop offset=".22" stop-color="#e9b85a"/><stop offset=".48" stop-color="#9a6618"/>
+      <stop offset=".7" stop-color="#f6d48a"/><stop offset="1" stop-color="#6e4210"/>
+    </linearGradient>
+    <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8d96a6"/><stop offset=".5" stop-color="#f4f7fb"/><stop offset="1" stop-color="#7a8292"/>
+    </linearGradient>
+    <radialGradient id="gObsidian" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#2c2933"/><stop offset=".6" stop-color="#121016"/><stop offset="1" stop-color="#050407"/></radialGradient>
+    <radialGradient id="gAmber" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset=".55" stop-color="#ff7a1a" stop-opacity=".28"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gSheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="200">
+      <stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-260 -260;260 260;260 260" keyTimes="0;.55;1" dur="4.2s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="fBrush" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .75  0 0 0 .55 0" result="streaks"/>
+      <feComposite in="streaks" in2="SourceGraphic" operator="in" result="s"/>
+      <feBlend in="SourceGraphic" in2="s" mode="soft-light"/>
+    </filter>
+    <filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="gMetal">
+      <!-- sharp geometric sun rays: 8 long + 8 short -->
+      <g transform="translate(100 100)">
+        <path d="M0-96 9-62 0-55-9-62Z"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(45)"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(90)"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(135)"/>
+        <path d="M0-96 9-62 0-55-9-62Z" transform="rotate(180)"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(225)"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(270)"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(315)"/>
+        <path d="M0-80 6-62 0-57-6-62Z" transform="rotate(22.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(67.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(112.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(157.5)"/>
+        <path d="M0-80 6-62 0-57-6-62Z" transform="rotate(202.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(247.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(292.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(337.5)"/>
+      </g>
+      <!-- outer ring -->
+      <path fill-rule="evenodd" d="M100 41a59 59 0 1 0 .01 0ZM100 47a53 53 0 1 1-.01 0Z"/>
+      <!-- Dhanush arc (crescent) with diamond tips -->
+      <path d="M46 104Q100 186 154 104Q100 170 46 104Z"/>
+      <path d="M46 104l-5-7 9 2Z"/><path d="M154 104l5-7-9 2Z"/>
+      <!-- Khanda guard + pommel -->
+      <path d="M78 128h44l-6 6H84Z"/><path d="M100 152l6 6-6 6-6-6Z"/>
+    </g>
+    
+  </defs>
+      <circle cx="100" cy="100" r="98" fill="url(#gAmber)"></circle>
+      <circle cx="100" cy="100" r="53" fill="url(#gObsidian)"/>
+      <g fill="none" stroke="#ff9a3a" stroke-opacity=".35" stroke-width=".8">
+        <circle cx="100" cy="100" r="45"/>
+        <path d="M100 56 131 69 144 100 131 131 100 144 69 131 56 100 69 69Z"/>
+        <path d="M100 56 144 100 100 144 56 100Z" transform="rotate(22.5 100 100)"/>
+      </g>
+      <use href="#gMetal" fill="url(#gGold)" filter="url(#fBrush)"/>
+      <use href="#gMetal" fill="url(#gSheen)" style="mix-blend-mode:screen"/>
+      <!-- bowstring -->
+      <path d="M46 104H154" stroke="#ffcf7a" stroke-width="1.2" opacity=".9" filter="url(#fGlow)"/>
+      <!-- Khanda blade with glowing amber edge -->
+      <path d="M100 26 110 42 106 49 105 128H95L94 49 90 42Z" fill="url(#gSteel)" stroke="#ffb347" stroke-width="1.4" filter="url(#fGlow)"/>
+      <path d="M100 40V124" stroke="#6b7484" stroke-width="1.6" opacity=".7"/>
+      <rect x="96" y="134" width="8" height="18" rx="2" fill="#2a1408"/>
+      <path d="M100 26 110 42 106 49 105 128H95L94 49 90 42Z" fill="url(#gSheen)" style="mix-blend-mode:screen"/>
+      <!-- floating embers -->
+      <g fill="#ffb347" filter="url(#fGlow)">
+        <circle cx="70" cy="150" r="1.6"></circle>
+        <circle cx="132" cy="150" r="1.3"></circle>
+        <circle cx="88" cy="150" r="1"></circle>
+        <circle cx="117" cy="150" r="1.8"></circle>
+        <circle cx="56" cy="150" r="1.1"></circle>
+        <circle cx="146" cy="150" r="1.2"></circle>
+      </g>
+    </svg>

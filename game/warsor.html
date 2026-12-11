@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>WarSor — Play · Created by Priyanshu Bhatia</title>
+<link rel="canonical" href="https://priyanshumasai21.github.io/#play">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../media/emblem.svg" type="image/svg+xml">
+<meta name="claude:search" content="WarSor is a 3D mythological action game set in an ancient Indian fort kingdom, playable in the browser on Android phones and desktop. Players sign in or play as a guest, then fight through ten chapters of sword combat, archery, war-chariot battles and multi-phase demon boss duels while a dashboard tracks progress, stats and high scores. It has a gold and obsidian sun-and-sword emblem, dark-glass and brass menus, and torch-lit sandstone forts, similar to Sekiro or God of War style action RPGs.">
+<meta name="theme-color" content="#07060a">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="voices/pack.js"></script>
+<script src="voices/env.js"></script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- Splash -->
+<div id="boot" class="screen show">
+  <div class="brand xl">
+    <div class="emblem"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#crest"/></svg></div>
+    <h1 class="wordmark">WarSor</h1>
+    <p class="credit" data-noi18n>Created by <b>Priyanshu Bhatia</b></p>
+  </div>
+  <div class="bar"><i id="bootBar"></i></div>
+  <p class="tiny" id="bootMsg">Forging the realm of Suryagarh…</p>
+</div>
+
+<!-- Login / Register -->
+<div id="login" class="screen">
+  <div class="lang-pill" data-noi18n role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></div>
+
+  <div class="auth">
+    <div class="brand sm">
+      <div class="emblem"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#crest"/></svg></div>
+      <div><h1 class="wordmark">WarSor</h1><p class="credit" data-noi18n>Created by <b>Priyanshu Bhatia</b></p></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="signin" role="tab">Sign in</button>
+      <button class="tab" data-tab="register" role="tab">Create account</button>
+    </div>
+    <form id="fSignin" class="form" novalidate>
+      <label>Username or email<input id="siId" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+      <label>Password<input id="siPw" type="password" autocomplete="current-password"></label>
+      <p class="err" id="siErr"></p>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+    <form id="fRegister" class="form hidden" novalidate>
+      <label>Username<input id="rgName" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="16" placeholder="3–16 letters, numbers or _"><em class="ferr" id="eName"></em></label>
+      <label>Email<input id="rgEmail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com"><em class="ferr" id="eEmail"></em></label>
+      <div class="two">
+        <label>Password<input id="rgPw" type="password" autocomplete="new-password" placeholder="8+ characters"><em class="ferr" id="ePw"></em></label>
+        <label>Confirm<input id="rgPw2" type="password" autocomplete="new-password"><em class="ferr" id="ePw2"></em></label>
+      </div>
+      <div class="pwmeter"><i id="pwMeter"></i></div>
+      <label class="check" id="carryRow"><input type="checkbox" id="rgCarry" checked> Keep my guest progress</label>
+      <button class="btn primary" type="submit">Create account</button>
+    </form>
+    <div class="or"><span>or</span></div>
+    <button class="btn ghost" id="btnGuest">Play as Guest</button>
+    <p class="note" id="authNote">Accounts and progress are saved on this device.</p>
+  </div>
+</div>
+
+<!-- Title + Progress Dashboard -->
+<div id="title" class="screen">
+  <div class="lang-pill" data-noi18n role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></div>
+  <div class="title-wrap">
+    <section class="title-left">
+      <div class="brand">
+        <div class="emblem"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#crest"/></svg></div>
+        <div><h1 class="wordmark">WarSor</h1><p class="tag">The Prince of Suryagarh</p><p class="credit" data-noi18n>Created by <b>Priyanshu Bhatia</b></p></div>
+      </div>
+      <nav class="menu">
+        <button class="btn primary" data-act="continue" id="btnContinue">Continue Campaign</button>
+        <button class="btn" data-act="start" id="btnNew">New Campaign</button>
+        <div class="row2">
+          <button class="btn" data-act="chapters">Chapters</button>
+          <button class="btn" data-act="armory">Armory</button>
+        </div>
+        <div class="row2">
+          <button class="btn" data-act="characters">Characters</button>
+          <button class="btn" data-act="film">Watch the story films</button>
+        </div>
+        <button class="btn" data-act="tutorial">Weapons &amp; Tutorial</button>
+        <button class="btn" data-act="settings">Settings</button>
+      </nav>
+    </section>
+    <aside class="dash" id="dash" aria-label="Progress dashboard">
+      <header class="acct">
+        <span class="avatar" id="dAvatar">G</span>
+        <div><p class="who" id="dName">Guest</p><p class="sub" id="dSub">Guest mode — progress stays on this device</p></div>
+        <button class="btn small ghost" data-act="account" id="btnAcct">Switch</button>
+      </header>
+      <div class="prog">
+        <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="rbg"/><circle cx="22" cy="22" r="18" class="rfg" id="dRing"/></svg>
+        <div><p class="big"><span id="dChap">Chapter 1</span> <small>/ 10</small></p><p class="sub" id="dPct">0% complete · next: The Night of Ash &amp; Rain</p></div>
+      </div>
+      <p class="lbl">Weapons &amp; Divya Astras</p>
+      <div class="chips" id="dWeapons"></div>
+      <p class="lbl">Bosses defeated</p>
+      <div class="chips" id="dBosses"></div>
+      <dl class="stats" id="dStats"></dl>
+    </aside>
+  </div>
+  <p class="rotate-hint" id="rotHint">Turn your phone sideways for the full battlefield.</p>
+</div>
+
+<!-- Chapters -->
+<div id="chapters" class="screen panel-screen">
+  <div class="panel wide">
+    <header><h2>Chapters</h2><button class="x" data-act="back" aria-label="Close">✕</button></header>
+    <div class="chap-grid" id="chapGrid"></div>
+  </div>
+</div>
+
+<!-- v2.2 Armory -->
+<div id="armory" class="screen panel-screen artbg" style="--art:url(../assets/story/armory.jpg)">
+  <div class="panel wide">
+    <header><h2>Armory</h2><span class="sub" id="arCount"></span><button class="x" data-act="back" aria-label="Close">✕</button></header>
+    <div class="armory">
+      <div class="wgrid" id="wGrid"></div>
+      <div class="wdetail" id="wDetail"></div>
+    </div>
+  </div>
+</div>
+
+<!-- v2.2 Characters -->
+<div id="characters" class="screen panel-screen">
+  <div class="panel wide">
+    <header><h2>Characters</h2><button class="x" data-act="back" aria-label="Close">✕</button></header>
+    <div class="cast">
+      <div class="cgrid" id="cGrid"></div>
+      <div class="cdetail" id="cDetail"></div>
+    </div>
+  </div>
+</div>
+
+<!-- v2.2 Prologue film (Gemini Veo) -->
+<div id="film" class="screen">
+  <div class="film-stage"><video id="filmV" playsinline preload="none" disablepictureinpicture disableremoteplayback></video><video id="filmV2" playsinline preload="none" disablepictureinpicture disableremoteplayback></video></div>
+  <canvas class="film-fx" id="filmFx"></canvas>
+  <div class="film-fade" id="filmFade"></div>
+  <p class="film-cap" id="filmCap"></p>
+  <div class="letterbox top"></div><div class="letterbox bot"></div>
+  <button class="btn small ghost film-skip" id="filmSkip">Skip ›</button>
+</div>
+
+<!-- Weapons & Tutorial -->
+<div id="tutorial" class="screen panel-screen">
+  <div class="panel wide">
+    <header><h2>Weapons &amp; Tutorial</h2><button class="x" data-act="back" aria-label="Close">✕</button></header>
+    <div class="tut" id="tutBody"></div>
+  </div>
+</div>
+
+<!-- Settings -->
+<div id="settings" class="screen panel-screen">
+  <div class="panel">
+    <header><h2>Settings</h2><button class="x" data-act="back" aria-label="Close">✕</button></header>
+    <div class="set">
+      <h3 class="setH">Language · भाषा</h3>
+      <label class="row"><span>Menus &amp; subtitles</span><select id="optLang" data-noi18n><option value="en">English</option><option value="hi" lang="hi">हिन्दी (Hindi)</option></select></label>
+      <label class="row"><span>Voice-over language</span><select id="optVLang" data-noi18n><option value="hi" lang="hi">शुद्ध हिन्दी (Hindi)</option><option value="en">English</option></select></label>
+      <h3 class="setH">Audio</h3>
+      <label class="row"><span>Character voices</span><input type="checkbox" id="optVoice" checked></label>
+      <label class="row hidden" id="engineRow"><span>Voice engine</span>
+        <select id="optEngine"><option value="auto">Claude voices</option><option value="device">Device voice</option></select></label>
+      <label class="row"><span>Subtitles</span><input type="checkbox" id="optSubs" checked></label>
+      <label class="row"><span>Story films at each chapter</span><input type="checkbox" id="optFilms" checked></label>
+      <label class="row"><span>Story film sound</span><input type="checkbox" id="optFilmAudio" checked></label>
+      <label class="row"><span>Music volume</span><input type="range" id="optMusic" min="0" max="1" step="0.05" value="0.7"></label>
+      <label class="row"><span>Effects volume</span><input type="range" id="optSfx" min="0" max="1" step="0.05" value="0.9"></label>
+      <h3 class="setH">Controls</h3>
+      <label class="row"><span>Camera look — horizontal <output id="vSensX"></output></span><input type="range" id="optSensX" min="0.4" max="2.5" step="0.05"></label>
+      <label class="row"><span>Camera look — vertical <output id="vSensY"></output></span><input type="range" id="optSensY" min="0.4" max="2.5" step="0.05"></label>
+      <label class="row"><span>Invert vertical look</span><input type="checkbox" id="optInvY"></label>
+      <label class="row"><span>Dhanush aim sensitivity <output id="vSensBow"></output></span><input type="range" id="optSensBow" min="0.4" max="2.5" step="0.05"></label>
+      <label class="row"><span>Joystick dead-zone <output id="vDead"></output></span><input type="range" id="optDead" min="0" max="0.4" step="0.01"></label>
+      <label class="row"><span>Joystick size <output id="vStick"></output></span><input type="range" id="optStick" min="0.7" max="1.5" step="0.05"></label>
+      <label class="row"><span>Touch controls</span>
+        <select id="optTouch"><option value="auto">Automatic</option><option value="on">Always show</option><option value="off">Hide</option></select></label>
+      <label class="row"><span>Vibration on hits</span><input type="checkbox" id="optHaptic" checked></label>
+      <h3 class="setH">Performance</h3>
+      <label class="row"><span>Smooth 60 FPS mode (lighter effects, sharper frame pacing)</span><input type="checkbox" id="optPerf"></label>
+      <h3 class="setH">Visual effects</h3>
+      <label class="row"><span>VFX intensity</span>
+        <select id="optVfx"><option value="0.55">Light</option><option value="1">Normal</option><option value="1.4">Epic</option></select></label>
+      <label class="row"><span>Screen shake <output id="vShake"></output></span><input type="range" id="optShake" min="0" max="1.5" step="0.05"></label>
+      <label class="row"><span>Hit-stop (micro-freeze on hits)</span><input type="checkbox" id="optHitstop" checked></label>
+      <label class="row"><span>Damage numbers</span><input type="checkbox" id="optDmg" checked></label>
+      <label class="row"><span>Screen-edge flashes</span><input type="checkbox" id="optEdge" checked></label>
+      <h3 class="setH">Graphics</h3>
+      <label class="row"><span>Quality preset</span>
+        <select id="optQuality"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select></label>
+      <label class="row"><span>Frame-rate target</span>
+        <select id="optFps"><option value="30">30 FPS</option><option value="60">60 FPS</option><option value="120">120 FPS</option></select></label>
+      <label class="row"><span>Shadows</span><input type="checkbox" id="optShadows" checked></label>
+      <label class="row"><span>Bloom &amp; glow</span><input type="checkbox" id="optBloom" checked></label>
+      <label class="row"><span>Adaptive resolution (smoother frame rate)</span><input type="checkbox" id="optAdaptive" checked></label>
+      <p class="setNote" id="qNote">High and Ultra load the 2K AI-upscaled stone, ground and wood textures (Medium uses them for the main walls and ground). Ultra adds 4K shadow maps with contact-hardening soft shadows, 4× MSAA + SMAA, full-resolution rendering and denser foliage. Texture changes apply the next time the game starts.</p>
+      <h3 class="setH">Game</h3>
+      <label class="row"><span>Unlock all chapters</span><input type="checkbox" id="optUnlock"></label>
+      <button class="btn small" id="btnFull">Full screen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Loading between chapters -->
+<div id="loading" class="screen">
+  <div class="emblem md"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#crest"/></svg></div>
+  <p class="chap-no" id="ldNo">Chapter I</p>
+  <h2 class="chap-title" id="ldTitle">—</h2>
+  <p class="chap-sub" id="ldSub"></p>
+  <div class="bar"><i id="ldBar"></i></div>
+  <p class="tip" id="ldTip"></p>
+  <p class="credit foot" data-noi18n>WarSor · Created by <b>Priyanshu Bhatia</b></p>
+</div>
+
+<!-- Story / dialogue -->
+<div id="story" class="screen">
+  <div class="st-bg" id="stBg"><div class="st-img" id="stImgA"></div><div class="st-img" id="stImgB"></div><video class="st-vid" id="stVid" muted playsinline preload="metadata"></video></div>
+  <canvas class="st-fx" id="stFx"></canvas>
+  <div class="st-flash" id="stFlash"></div>
+  <div class="letterbox top"></div><div class="letterbox bot"></div>
+  <p class="st-scene" id="stScene"></p>
+  <div class="story-box">
+    <div class="st-portrait" id="stPortrait"></div>
+    <p class="speaker" id="stSpeaker"></p>
+    <p class="line" id="stLine"></p>
+    <div class="story-btns">
+      <button class="btn small ghost" id="stReplay">Replay voice</button>
+      <button class="btn small ghost" id="stMute">Mute</button>
+      <button class="btn small ghost" id="stSkip">Skip</button>
+      <button class="btn small primary" id="stNext">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- Chapter results -->
+<div id="results" class="screen panel-screen">
+  <div class="panel center res">
+    <p class="chap-no" id="rsNo">Chapter I complete</p>
+    <h2 id="rsTitle">—</h2>
+    <p class="score" id="rsScore">0</p>
+    <p class="best" id="rsBest"></p>
+    <dl class="stats" id="rsStats"></dl>
+    <button class="btn primary" data-act="resultsNext">Continue</button>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="pcamHud" class="pcam-hud" aria-hidden="true"></div>
+  <div class="hud-tl glass">
+    <div class="meter prana"><span>Prana</span><div class="track"><i id="hpBar"></i></div></div>
+    <div class="meter shakti" id="shaktiMeter"><span>Divya Shakti</span><div class="track"><i id="spBar"></i></div></div>
+    <button class="arrow-chip" id="arrowChip">Agni Baan</button>
+  </div>
+  <div class="hud-top">
+    <canvas id="compass" class="compass" width="520" height="34" aria-label="Surya compass"></canvas>
+    <p class="obj-chap" id="objChap"></p>
+    <p class="obj" id="objText"></p>
+  </div>
+  <div class="hud-tr">
+    <button class="icon-btn" id="btnTut" aria-label="Weapons and tutorial"><svg viewBox="0 0 24 24"><path d="M4 20 18 6M15 4l5 5M6 14l4 4" /></svg></button>
+    <button class="icon-btn" id="btnPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+  <div class="style-meter" id="styleM"><b id="styleRank">Veer</b><span id="styleHits">×0</span><i><u id="styleBar"></u></i><em id="styleBonus"></em><small class="vr">Veer-Ras</small><s id="styleTag"></s></div>
+  <div class="boss hidden glass" id="boss">
+    <p class="boss-name" id="bossName"></p>
+    <div class="boss-track"><i id="bossBar"></i><div class="pips" id="bossPips"></div></div>
+    <div class="posture"><i id="bossPosture"></i></div>
+  </div>
+  <div class="prompt" id="prompt"></div>
+  <div class="toast" id="toast"></div>
+  <div class="exec-tag" id="execTag">⚡ EXECUTE <small>X</small></div>
+  <div class="boss-banner" id="bossBanner" aria-live="polite"><div class="bb-sa" id="bbSa"></div><div class="bb-en" id="bbEn"></div><div class="bb-ep" id="bbEp"></div></div>
+  <div class="dmg-vignette" id="dmgV"></div>
+  <div class="gold-vignette" id="goldV"></div>
+  <div class="surge-vignette" id="surgeV"></div>
+  <div class="flash" id="flash"></div>
+  <div class="speedlines" id="speedLines"></div>
+
+  <!-- Touch controls -->
+  <div id="touch">
+    <div class="stick-zone" id="stickZone"><div class="stick" id="stick"><i id="knob"></i></div></div>
+    <div class="cluster">
+      <button class="act a-khanda" data-a="attack"><svg viewBox="0 0 24 24"><path d="M5 19 17 7l1-3-3 1L3 17M7 15l2 2M4 20l2-2"/></svg><b>Khanda</b></button>
+      <button class="act a-dhanush" data-a="bow"><svg viewBox="0 0 24 24"><path d="M6 3c8 3 8 15 0 18M6 3v18M4 12h16M17 9l3 3-3 3"/></svg><b>Dhanush</b></button>
+      <button class="act a-parry" data-a="parry"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/></svg><b>Parry</b></button>
+      <button class="act a-dodge" data-a="dodge"><svg viewBox="0 0 24 24"><path d="M3 12h11M10 7l5 5-5 5M18 6v12"/></svg><b>Dodge</b></button>
+      <button class="act a-astra" data-a="astra" id="astraBtn"><svg viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg><b>Astra</b></button>
+      <button class="act a-rath" data-a="rath" id="rathBtn" aria-label="Leave or mount the war chariot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></svg><b>LEAVE RATH</b></button>
+      <button class="act a-kneel" data-a="kneel" aria-label="Kneel in reverence or crouch behind cover"><span class="emo">🙏</span><b>Kneel</b></button>
+      <button class="act a-hail" data-a="hail" aria-label="Hail and war cry"><span class="emo">🙌</span><b>Hail</b></button>
+      <button class="act a-exec" data-a="exec" id="execBtn" aria-label="Execute finisher"><span class="emo">⚡</span><b>EXECUTE</b></button>
+      <button class="act a-lock" data-a="lock" id="lockBtn" aria-label="Target lock-on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><b>Lock</b></button>
+    </div>
+  </div>
+  <p class="keys-hint" id="keysHint">WASD move · J/Click Khanda · K/Right-click Dhanush · L/Q Parry · Space Dodge · E/F Astra · R Arrow / Leave-Mount Rath · C Kneel · V Hail / War cry · X Execute · Tab/Middle-click Lock-on · Shift Sprint · drag to look · Esc pause</p>
+</div>
+
+<!-- Pause -->
+<div id="pause" class="screen panel-screen">
+  <div class="panel">
+    <header><h2>Paused</h2></header>
+    <nav class="menu">
+      <button class="btn primary" data-act="resume">Resume</button>
+      <button class="btn" data-act="armory">Armory — change weapon</button>
+      <button class="btn" data-act="tutorial">Weapons &amp; Tutorial</button>
+      <button class="btn" data-act="settings">Settings</button>
+      <button class="btn" data-act="restart">Restart chapter</button>
+      <button class="btn" data-act="quit">Save &amp; return to title</button>
+    </nav>
+  </div>
+</div>
+
+<!-- Death -->
+<div id="dead" class="screen panel-screen">
+  <div class="panel center">
+    <h2 class="red">Prana fades…</h2>
+    <p id="deadQuote">"The warrior who falls and rises again is the one Dharma remembers."</p>
+    <nav class="menu">
+      <button class="btn primary" data-act="retry">Rise again from checkpoint</button>
+      <button class="btn" data-act="quit">Return to title</button>
+    </nav>
+  </div>
+</div>
+
+<!-- Credits -->
+<div id="credits" class="screen">
+  <div class="roll" id="roll">
+    <div class="brand xl">
+      <div class="emblem"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#crest"/></svg></div>
+      <h1 class="wordmark">WarSor</h1>
+      <p class="credit" data-noi18n>Created by <b>Priyanshu Bhatia</b></p>
+    </div>
+    <h3>Dharma is restored to Suryagarh</h3>
+    <dl>
+      <dt>Priyaraj</dt><dd>Prince of Suryagarh</dd>
+      <dt>Acharya Bharadwaj</dt><dd>Mentor &amp; narrator</dd>
+      <dt>Veera</dt><dd>Commander of the resistance</dd>
+      <dt>Maharaja Suryavardhan</dt><dd>The martyred king</dd>
+      <dt>Maharani Devika</dt><dd>The queen mother</dd>
+      <dt>Dark Tantrik Kalnemi</dt><dd>Lord of Maya</dd>
+      <dt>Senapati Vritraksha</dt><dd>Asura general</dd>
+      <dt>Samrat Kaalbhairav</dt><dd>The usurper</dd>
+      <dt>Raghav</dt><dd>Traitor lieutenant</dd>
+    </dl>
+    <h3>Craft</h3>
+    <dl>
+      <dt>Game design &amp; story</dt><dd>Priyanshu Bhatia</dd>
+      <dt>Engine</dt><dd>Three.js (WebGL)</dd>
+      <dt>Music &amp; sound</dt><dd>Procedural synthesis — bansuri, tanpura, dhol, tabla, dundubhi, shankh</dd>
+      <dt>Voices</dt><dd>Real Indian voices (AI4Bharat Indic-TTS) · English &amp; हिन्दी</dd>
+      <dt>Key art &amp; icon</dt><dd>AI-generated with Google Gemini, upscaled with Real-ESRGAN</dd>
+      <dt>Character portraits, skies &amp; armory</dt><dd>AI-generated with Google Gemini</dd>
+      <dt>Story films</dt><dd>AI-generated with Google Gemini (Veo), edited for WarSor</dd>
+      <dt>Textures</dt><dd>Poly Haven &amp; three.js (CC0), AI-upscaled to 2K</dd>
+    </dl>
+    <p class="fin shloka" data-noi18n>यदा यदा हि धर्मस्य ग्लानिर्भवति भारत ।<br>अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥<br>परित्राणाय साधूनां विनाशाय च दुष्कृताम् ।<br>धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ॥<br><span>— Bhagavad Gita 4.7–8</span></p>
+    <p class="fin">॥ धर्मो रक्षति रक्षितः ॥<br><span>Dharma protects those who protect it.</span></p>
+    <p class="tbc">To Be Continued…</p>
+    <button class="btn primary" data-act="quit">Return to title</button>
+  </div>
+</div>
+
+<!-- WarSor emblem: geometric Surya + Khanda + Dhanush — brushed gold, obsidian, amber, metallic sheen, rising embers -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2c2"/><stop offset=".22" stop-color="#e9b85a"/><stop offset=".48" stop-color="#9a6618"/>
+      <stop offset=".7" stop-color="#f6d48a"/><stop offset="1" stop-color="#6e4210"/>
+    </linearGradient>
+    <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8d96a6"/><stop offset=".5" stop-color="#f4f7fb"/><stop offset="1" stop-color="#7a8292"/>
+    </linearGradient>
+    <radialGradient id="gObsidian" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#2c2933"/><stop offset=".6" stop-color="#121016"/><stop offset="1" stop-color="#050407"/></radialGradient>
+    <radialGradient id="gAmber" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset=".55" stop-color="#ff7a1a" stop-opacity=".28"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gSheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="200">
+      <stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-260 -260;260 260;260 260" keyTimes="0;.55;1" dur="4.2s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="fBrush" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .75  0 0 0 .55 0" result="streaks"/>
+      <feComposite in="streaks" in2="SourceGraphic" operator="in" result="s"/>
+      <feBlend in="SourceGraphic" in2="s" mode="soft-light"/>
+    </filter>
+    <filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="gMetal">
+      <!-- sharp geometric sun rays: 8 long + 8 short -->
+      <g transform="translate(100 100)">
+        <path d="M0-96 9-62 0-55-9-62Z"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(45)"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(90)"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(135)"/>
+        <path d="M0-96 9-62 0-55-9-62Z" transform="rotate(180)"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(225)"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(270)"/><path d="M0-96 9-62 0-55-9-62Z" transform="rotate(315)"/>
+        <path d="M0-80 6-62 0-57-6-62Z" transform="rotate(22.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(67.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(112.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(157.5)"/>
+        <path d="M0-80 6-62 0-57-6-62Z" transform="rotate(202.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(247.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(292.5)"/><path d="M0-80 6-62 0-57-6-62Z" transform="rotate(337.5)"/>
+      </g>
+      <!-- outer ring -->
+      <path fill-rule="evenodd" d="M100 41a59 59 0 1 0 .01 0ZM100 47a53 53 0 1 1-.01 0Z"/>
+      <!-- Dhanush arc (crescent) with diamond tips -->
+      <path d="M46 104Q100 186 154 104Q100 170 46 104Z"/>
+      <path d="M46 104l-5-7 9 2Z"/><path d="M154 104l5-7-9 2Z"/>
+      <!-- Khanda guard + pommel -->
+      <path d="M78 128h44l-6 6H84Z"/><path d="M100 152l6 6-6 6-6-6Z"/>
+    </g>
+    <symbol id="crest" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="98" fill="url(#gAmber)"><animate attributeName="opacity" values=".75;1;.75" dur="3s" repeatCount="indefinite"/></circle>
+      <circle cx="100" cy="100" r="53" fill="url(#gObsidian)"/>
+      <g fill="none" stroke="#ff9a3a" stroke-opacity=".35" stroke-width=".8">
+        <circle cx="100" cy="100" r="45"/>
+        <path d="M100 56 131 69 144 100 131 131 100 144 69 131 56 100 69 69Z"/>
+        <path d="M100 56 144 100 100 144 56 100Z" transform="rotate(22.5 100 100)"/>
+      </g>
+      <use href="#gMetal" fill="url(#gGold)" filter="url(#fBrush)"/>
+      <use href="#gMetal" fill="url(#gSheen)" style="mix-blend-mode:screen"/>
+      <!-- bowstring -->
+      <path d="M46 104H154" stroke="#ffcf7a" stroke-width="1.2" opacity=".9" filter="url(#fGlow)"/>
+      <!-- Khanda blade with glowing amber edge -->
+      <path d="M100 26 110 42 106 49 105 128H95L94 49 90 42Z" fill="url(#gSteel)" stroke="#ffb347" stroke-width="1.4" filter="url(#fGlow)"/>
+      <path d="M100 40V124" stroke="#6b7484" stroke-width="1.6" opacity=".7"/>
+      <rect x="96" y="134" width="8" height="18" rx="2" fill="#2a1408"/>
+      <path d="M100 26 110 42 106 49 105 128H95L94 49 90 42Z" fill="url(#gSheen)" style="mix-blend-mode:screen"/>
+      <!-- floating embers -->
+      <g fill="#ffb347" filter="url(#fGlow)">
+        <circle cx="70" cy="150" r="1.6"><animate attributeName="cy" values="160;40" dur="4.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="4.1s" repeatCount="indefinite"/></circle>
+        <circle cx="132" cy="150" r="1.3"><animate attributeName="cy" values="165;30" dur="5.3s" begin="-1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="5.3s" begin="-1.7s" repeatCount="indefinite"/></circle>
+        <circle cx="88" cy="150" r="1"><animate attributeName="cy" values="170;50" dur="3.6s" begin="-2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3.6s" begin="-2.4s" repeatCount="indefinite"/></circle>
+        <circle cx="117" cy="150" r="1.8"><animate attributeName="cy" values="168;36" dur="6.2s" begin="-3.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="6.2s" begin="-3.1s" repeatCount="indefinite"/></circle>
+        <circle cx="56" cy="150" r="1.1"><animate attributeName="cy" values="150;60" dur="4.8s" begin="-.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="4.8s" begin="-.8s" repeatCount="indefinite"/></circle>
+        <circle cx="146" cy="150" r="1.2"><animate attributeName="cy" values="155;55" dur="4.4s" begin="-2.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="4.4s" begin="-2.9s" repeatCount="indefinite"/></circle>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="game.js" defer></script>
+</body>
+</html>

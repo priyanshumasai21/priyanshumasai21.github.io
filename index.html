@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WarSor — Play the Indian Mythological Action RPG | Created by Priyanshu Bhatia</title>
+<meta name="description" content="Play WarSor free in your browser on Android and desktop: a 3D Indian mythological action RPG. Ride Priyaraj's war-Rath, wield the Surya Khadga and Dhanush, and reclaim Suryagarh across 10 chapters.">
+<link rel="canonical" href="https://priyanshumasai21.github.io/">
+<meta name="theme-color" content="#07060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WarSor">
+<meta property="og:title" content="WarSor — Play the 3D Indian Mythological Action RPG">
+<meta property="og:description" content="Ten chapters of blade, bow and war-chariot combat. Play instantly on Android or desktop. Created by Priyanshu Bhatia.">
+<meta property="og:url" content="https://priyanshumasai21.github.io/">
+<meta property="og:image" content="https://priyanshumasai21.github.io/media/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="media/emblem.svg" type="image/svg+xml">
+<link rel="icon" href="media/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="media/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="fonts/cinzel-decorative-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="media/art/hero-m.webp" media="(max-width: 899px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/art/hero.webp" media="(min-width: 900px)" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"WarSor","url":"https://priyanshumasai21.github.io/","image":"https://priyanshumasai21.github.io/media/og.jpg","author":{"@type":"Person","name":"Priyanshu Bhatia"},"genre":["Action RPG","Mythological"],"gamePlatform":["Web browser","Android"],"applicationCategory":"Game","operatingSystem":"Android, Windows, macOS, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top" aria-label="WarSor home"><img src="media/emblem.svg" alt="" width="34" height="34"><span>WarSor</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#story">Story</a><a href="#arsenal">Rath &amp; Arsenal</a><a href="#worlds">Worlds</a><a href="#controls">Controls</a><a href="#profile">Profile</a>
+  </nav>
+  <div class="nav-act">
+    <button class="icon-btn" type="button" data-open="settings" aria-label="Language and audio settings"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg></button>
+    <button class="btn btn-sm btn-gold" type="button" data-play="continue">Play</button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <picture class="hero-bg">
+    <source media="(min-width: 900px)" srcset="media/art/hero.webp">
+    <img src="media/art/hero-m.webp" alt="Priyaraj, bow on his back, before the walls of Suryagarh at dusk" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero-shade"></div>
+  <div class="embers" aria-hidden="true"></div>
+  <div class="hero-in">
+    <img class="hero-emblem" src="media/emblem.svg" alt="WarSor emblem: the Surya sun, the Khanda sword and the Dhanush bow" width="132" height="132">
+    <p class="eyebrow">An Indian mythological action RPG</p>
+    <h1 class="title">WarSor</h1>
+    <p class="subtitle">The Prince of Suryagarh</p>
+    <p class="credit">Created by <b>Priyanshu Bhatia</b></p>
+    <button class="btn btn-xl btn-gold play-main" type="button" data-play="continue">PLAY LATEST VERSION NOW <span aria-hidden="true">⚔️</span></button>
+    <p class="hero-meta"><span class="pill">v3.0</span> Prologue → Final Chapter · Android &amp; desktop browsers · No install needed</p>
+    <div class="quick">
+      <button class="btn btn-ghost" type="button" data-scroll="#chapters">Select Chapter</button>
+      <button class="btn btn-ghost" type="button" data-scroll="#controls">Controls &amp; Tutorial</button>
+      <button class="btn btn-ghost" type="button" data-open="settings">Language &amp; Audio</button>
+      <button class="btn btn-ghost hidden" type="button" id="installBtn">Install app</button>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#story" aria-label="Scroll to the story"><span></span></a>
+</section>
+
+<!-- resume chip (shown when a game is paused in the background) -->
+<button class="resume-chip hidden" id="resumeChip" type="button">▶ Resume game</button>
+
+<!-- ============ STORY ============ -->
+<section class="sec" id="story">
+  <div class="sec-head">
+    <p class="kicker">The Chronicle · Ten chapters</p>
+    <h2>Betrayal, exile and the return of the Sun</h2>
+    <p class="lede">Suryagarh fell on a night of ash and rain. Twenty monsoons later, the infant who was carried out of the fire rides back as Priyaraj. A narrator guides the whole campaign, and every spoken line has a full-face portrait with lip-sync, voiced in Shuddh Hindi or English.</p>
+  </div>
+
+  <div class="narrator">
+    <img src="media/char/sutradhar.webp" alt="The Sutradhar, narrator of WarSor" loading="lazy" decoding="async" width="180" height="180">
+    <blockquote>
+      <p>“Hear me, child of the Sun. Before you drew breath, Suryagarh stood unbroken — until the night of ash and rain.”</p>
+      <cite>The Sutradhar · Narrator, Prologue</cite>
+    </blockquote>
+  </div>
+
+  <ol class="timeline" id="chapters" aria-label="Chapters"></ol>
+
+  <h3 class="sub-h">The voices of Suryagarh</h3>
+  <div class="cast" id="cast"></div>
+</section>
+
+<!-- ============ ARSENAL ============ -->
+<section class="sec sec-alt" id="arsenal">
+  <div class="sec-head">
+    <p class="kicker">Rath &amp; Arsenal</p>
+    <h2>A war-chariot with scythe wheels, and weapons that burn</h2>
+  </div>
+  <div class="rath">
+    <figure class="rath-media">
+      <img src="media/art/ch3.webp" alt="Priyaraj drives the golden war-Rath across the Red Plains" loading="lazy" decoding="async" width="880" height="495">
+      <img class="rath-inset" src="media/shots/w_ch8_river.webp" alt="In-game: the Rath charging at sunset on the Crimson River" loading="lazy" decoding="async" width="960" height="540">
+    </figure>
+    <div class="rath-copy">
+      <h3>Priyaraj's War-Rath</h3>
+      <ul class="ticks">
+        <li><b>Spinning scythe blades</b> on the wheels and front shaft cut down any Asura in your path.</li>
+        <li><b>Mount or leave the chariot mid-battle</b> (<kbd>G</kbd> or the <em>LEAVE / MOUNT RATH</em> button) and fight on foot.</li>
+        <li>Armoured warhorses with a gold chamfron and caparison. Their hooves kick up dust and sparks, and their breath steams in the rain.</li>
+        <li>Fire <b>Dhanush</b> from the saddle. Arrows lock on to the nearest foe in front of you.</li>
+      </ul>
+      <button class="btn btn-gold" type="button" data-chapter="3">Ride the Rath · Chapter III</button>
+    </div>
+  </div>
+
+  <div class="weapons" id="weapons"></div>
+</section>
+
+<!-- ============ WORLDS ============ -->
+<section class="sec" id="worlds">
+  <div class="sec-head">
+    <p class="kicker">Living 3D worlds &amp; bosses</p>
+    <h2>From the Dandaka Forest to the Throne of Suryagarh</h2>
+  </div>
+  <div class="worlds" id="worldGrid"></div>
+  <div class="bosses" id="bossGrid"></div>
+  <ul class="tech">
+    <li><b>Pooled VFX</b> Every spark, flame and dome is reused from a pool, so combat doesn't hitch.</li>
+    <li><b>Smooth or High</b> Pick 60 FPS smoothness or full visuals. The game adapts its render scale live.</li>
+    <li><b>Clear-path enemy AI</b> Demons steer around walls, props and each other instead of getting stuck.</li>
+  </ul>
+</section>
+
+<!-- ============ CONTROLS ============ -->
+<section class="sec sec-alt" id="controls">
+  <div class="sec-head">
+    <p class="kicker">Controls &amp; tutorial</p>
+    <h2>Learn the way of the Khanda and the Dhanush</h2>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Control scheme">
+    <button role="tab" aria-selected="true" aria-controls="ctlTouch" id="tabTouch">Touch (Android)</button>
+    <button role="tab" aria-selected="false" aria-controls="ctlKey" id="tabKey">Keyboard &amp; mouse</button>
+  </div>
+  <div class="ctl" id="ctlTouch" role="tabpanel" aria-labelledby="tabTouch"></div>
+  <div class="ctl hidden" id="ctlKey" role="tabpanel" aria-labelledby="tabKey"></div>
+  <p class="center"><button class="btn btn-ghost" type="button" data-play="tutorial">Open the in-game tutorial</button></p>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="sec" id="profile">
+  <div class="sec-head">
+    <p class="kicker">Player profile</p>
+    <h2>Your progress</h2>
+    <p class="lede">Progress, high scores and settings are saved on this device. Sign in or create an account inside the game to keep separate profiles.</p>
+  </div>
+  <div class="dash" id="dash"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="media/emblem.svg" alt="" width="56" height="56" loading="lazy">
+  <p class="foot-title">WarSor — Created by Priyanshu Bhatia</p>
+  <p class="foot-links"><a href="portfolio/">Portfolio</a><span>·</span><a href="https://github.com/priyanshumasai21" rel="noopener">GitHub</a><span>·</span><a href="game/warsor.html">Open the game directly</a></p>
+  <p class="tiny">Best in Chrome on Android, or Chrome, Edge or Firefox on desktop. Needs WebGL 2.</p>
+</footer>
+
+<!-- ============ PLAY STAGE ============ -->
+<section class="stage hidden" id="stage" aria-label="WarSor game" aria-hidden="true">
+  <div class="stage-bar" id="stageBar">
+    <button class="sb" type="button" id="sbBack" aria-label="Back to the site"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none"/></svg><span>Site</span></button>
+    <span class="sb-title"><img src="media/emblem.svg" alt="" width="22" height="22">WarSor <em id="sbVer">v3.0</em></span>
+    <span class="sb-grow"></span>
+    <div class="seg" role="radiogroup" aria-label="Graphics mode">
+      <button type="button" role="radio" data-gfx="smooth">Smooth 60 FPS</button>
+      <button type="button" role="radio" data-gfx="high">High Visuals</button>
+    </div>
+    <button class="sb" type="button" id="sbMute" aria-pressed="false" aria-label="Mute sound and voices"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7" fill="none"/><path class="off" d="M16 9l5 6M21 9l-5 6" fill="none"/></svg><span>Sound</span></button>
+    <button class="sb touch-only" type="button" id="sbLand" aria-label="Lock to landscape"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2" fill="none"/><path d="M7 12h1" /></svg><span>Landscape</span></button>
+    <button class="sb" type="button" id="sbFull" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none"/></svg><span>Fullscreen</span></button>
+  </div>
+  <button class="bar-handle hidden" id="barHandle" type="button" aria-label="Show the game bar">⋯</button>
+  <div class="stage-frame" id="stageFrame">
+    <div class="stage-load" id="stageLoad"><img src="media/emblem.svg" alt="" width="96" height="96"><p>Forging the realm of Suryagarh…</p></div>
+  </div>
+</section>
+
+<!-- ============ DIALOGS ============ -->
+<dialog class="dlg" id="dlgSettings" aria-labelledby="setH">
+  <form method="dialog" class="dlg-in">
+    <h2 id="setH">Language &amp; audio</h2>
+    <label class="row">Interface &amp; subtitles
+      <select id="sLang"><option value="en">English</option><option value="hi" lang="hi">हिन्दी</option></select></label>
+    <label class="row">Narrator &amp; character voices
+      <select id="sVLang"><option value="hi">Shuddh Hindi (recommended)</option><option value="en">English</option></select></label>
+    <label class="row chk"><input type="checkbox" id="sVoice"> Spoken voices</label>
+    <label class="row chk"><input type="checkbox" id="sSubs"> Subtitles</label>
+    <label class="row">Music <input type="range" id="sMusic" min="0" max="1" step="0.05"></label>
+    <label class="row">Sound effects <input type="range" id="sSfx" min="0" max="1" step="0.05"></label>
+    <label class="row chk"><input type="checkbox" id="sMute"> Mute everything</label>
+    <div class="row">Graphics
+      <div class="seg" role="radiogroup" aria-label="Graphics mode"><button type="button" role="radio" data-gfx="smooth">Smooth 60 FPS</button><button type="button" role="radio" data-gfx="high">High Visuals</button></div></div>
+    <p class="tiny">Saved on this device and shared with the game.</p>
+    <div class="dlg-act"><button class="btn btn-gold" value="ok">Done</button></div>
+  </form>
+</dialog>
+
+<dialog class="dlg dlg-film" id="dlgFilm" aria-label="Cutscene preview">
+  <div class="film-wrap">
+    <video id="filmV" playsinline preload="none" controls disablepictureinpicture></video>
+    <p class="film-cap" id="filmCap"></p>
+    <button class="film-x" type="button" id="filmX" aria-label="Close preview">✕</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/site.js" defer></script>
+</body>
+</html>
