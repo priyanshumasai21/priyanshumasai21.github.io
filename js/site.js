@@ -250,7 +250,7 @@ function launch(mode = 'continue', arg) {
     setGameCfg({ ...GFX[curGfx()] });
     iframe = document.createElement('iframe');
     iframe.title = 'WarSor — the game'; iframe.allow = 'fullscreen; autoplay; gamepad; screen-wake-lock';
-    iframe.src = 'game/warsor.html?v=3.7'; cfgApplied = false;
+    iframe.src = 'game/warsor.html?v=3.8'; cfgApplied = false;
     iframe.addEventListener('load', () => { $('#stageLoad').classList.add('hidden'); try { iframe.contentWindow.focus(); } catch (e) {} });
     frameBox.appendChild(iframe);
   } else {
