@@ -1,5 +1,7 @@
 // WarSor voice pack — v2.9.1 age-matched studio voices (Gemini TTS: Arlo, Algenib, Neno, Cruz, Tova, Sami, Riko, Charon, Enceladus, Iapetus), English + Hindi; ids "hi:<id>" are the Hindi takes
 window.WARSOR_VOICEPACK = {
+"B_priyansh_jai_suryagarh": "voices/lines/B_priyansh_jai_suryagarh.mp3",
+"hi:B_priyansh_jai_suryagarh": "voices/hi/B_priyansh_jai_suryagarh.mp3",
 "L4_mid1_0": "voices/lines/L4_mid1_0.mp3",
 "hi:L4_mid1_0": "voices/hi/L4_mid1_0.mp3",
 "L1_intro_0": "voices/lines/L1_intro_0.mp3",
