@@ -352,6 +352,13 @@ function bind() {
   $('#sbMute').onclick = () => setMute(!site.mute);
   $('#barHandle').onclick = showBar;
   document.addEventListener('fullscreenchange', onFs);
+  // v3.3 controls: keys pressed while the site (not the game frame) has focus are passed into the game, and any click on the
+  // game bar hands focus straight back to the game, so WASD / J / K / Space never stop working mid-fight
+  const fwdKey = (e) => { if (stage.classList.contains('hidden') || !iframe) return; const t = e.target; if (t && /INPUT|SELECT|TEXTAREA/.test(t.tagName)) return;
+    const W = gw(); if (!W) return; try { const ev = new W.KeyboardEvent(e.type, { key: e.key, code: e.code, keyCode: e.keyCode, which: e.which, shiftKey: e.shiftKey, repeat: e.repeat, bubbles: true, cancelable: true }); W.dispatchEvent(ev); } catch (er) {}
+    if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); };
+  addEventListener('keydown', fwdKey); addEventListener('keyup', fwdKey);
+  $('#stageBar').addEventListener('click', () => setTimeout(() => { try { iframe && iframe.contentWindow.focus(); } catch (e) {} }, 0));
   addEventListener('resize', fitStage); if (screen.orientation) screen.orientation.addEventListener('change', () => setTimeout(fitStage, 250));
   $('#filmX').onclick = closeFilm; $('#dlgFilm').addEventListener('close', () => { const v = $('#filmV'); try { v.pause(); } catch (e) {} });
   $('#dlgFilm').addEventListener('click', e => { if (e.target === $('#dlgFilm')) closeFilm(); });

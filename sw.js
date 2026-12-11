@@ -1,5 +1,5 @@
 /* WarSor service worker: instant repeat loads and offline play of everything already played. */
-const V = 'warsor-3.2-1';
+const V = 'warsor-3.3-1';
 const SHELL = ['./', 'index.html', 'css/site.css', 'js/site.js', 'manifest.json', 'media/emblem.svg', 'media/art/hero-m.webp', 'media/icon-192.png',
   'fonts/cinzel-decorative-latin-900-normal.woff2', 'fonts/poppins-latin-400-normal.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

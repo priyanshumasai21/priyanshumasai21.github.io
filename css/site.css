@@ -256,7 +256,9 @@ kbd{font:600 12px/1 Poppins,sans-serif;padding:4px 7px;border-radius:6px;backgro
 .bar-handle{position:absolute;top:max(6px,env(safe-area-inset-top));left:50%;translate:-50% 0;z-index:3;width:52px;height:26px;border-radius:0 0 12px 12px;border:1px solid var(--line);border-top:0;background:rgba(10,8,12,.7);color:var(--gold);font-size:18px;line-height:1;cursor:pointer}
 .stage.immersive .stage-bar{position:absolute;z-index:4;inset:0 0 auto;transform:translateY(-100%);opacity:0}
 .stage.immersive.bar-show .stage-bar{transform:none;opacity:1}
-body.playing{overflow:hidden}
+body.playing{overflow:hidden;overscroll-behavior:none;touch-action:none}
+html:has(body.playing){overscroll-behavior:none}
+.stage,.stage-frame,.stage-frame iframe{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.playing main,body.playing .foot,body.playing .nav{visibility:hidden}
 .touch-only{display:none}
 @media (pointer:coarse){.touch-only{display:flex}}
