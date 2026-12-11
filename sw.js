@@ -7,7 +7,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 const fresh = (u) => /\.(html|js|css|json)$/.test(u.pathname) || u.pathname.endsWith('/');
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET' || r.headers.has('range')) return;
-  const u = new URL(r.url); if (u.origin !== location.origin || /\.mp4$/.test(u.pathname) || u.pathname.startsWith('/portfolio/')) return;
+  const u = new URL(r.url); if (u.origin !== location.origin || /\.mp4$/.test(u.pathname) || u.pathname.startsWith('/portfolio/') || u.pathname.startsWith('/profile/')) return;
   if (r.mode === 'navigate' || fresh(u)) {   // network first: code and pages are always current, cache is the offline fallback
     e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; }).catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || caches.match('index.html'))));
     return;
