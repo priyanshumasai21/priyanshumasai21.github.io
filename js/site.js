@@ -249,7 +249,7 @@ function launch(mode = 'continue', arg) {
   if (!iframe) {
     setGameCfg({ ...GFX[curGfx()] });
     iframe = document.createElement('iframe');
-    iframe.title = 'WarSor — the game'; iframe.allow = 'fullscreen; autoplay; gamepad; screen-wake-lock'; iframe.setAttribute('allowfullscreen', '');
+    iframe.title = 'WarSor — the game'; iframe.allow = 'fullscreen; autoplay; gamepad; screen-wake-lock';
     iframe.src = 'game/warsor.html'; cfgApplied = false;
     iframe.addEventListener('load', () => { $('#stageLoad').classList.add('hidden'); try { iframe.contentWindow.focus(); } catch (e) {} });
     frameBox.appendChild(iframe);
@@ -267,6 +267,7 @@ function drive() {
   if (st === 'title' && !cfgApplied) { cfgApplied = true; try { G.setCfg({ ...GFX[curGfx()] }); } catch (e) {} }
   if (!pending) { if (!['boot', 'login'].includes(st)) clearInterval(pollT); return; }
   if (Date.now() - pending.t > 10 * 60e3) { pending = null; return; }
+  if (!unlocked(W)) { tapGate(W); return; }   // sound needs one real tap inside the game (browsers block audio in a frame nobody has touched)
   const { mode, arg } = pending;
   if (st === 'login') {
     if (mode === 'account') { pending = null; return; }
@@ -284,6 +285,19 @@ function drive() {
     else G.go(mode);   // chapters · tutorial · settings
   } catch (e) {}
   pending = null; setTimeout(() => { clearInterval(pollT); }, 1500);
+}
+// ---- one tap inside the game frame unlocks narrator, voices, music and film sound (the Android app never needs this) ----
+let gateTapped = false;
+const unlocked = (W) => gateTapped || !!(W.navigator.userActivation && W.navigator.userActivation.hasBeenActive);
+function tapGate(W) {
+  const d = W.document; if (d.getElementById('wsGate')) return;
+  const g = d.createElement('button'); g.id = 'wsGate'; g.type = 'button';
+  g.setAttribute('style', 'position:fixed;inset:0;z-index:2147483000;border:0;margin:0;padding:0;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:16px;background:radial-gradient(ellipse at 50% 45%,rgba(30,18,10,.55),rgba(5,4,8,.92) 70%);color:#f3cf7a;font:800 clamp(20px,4vw,34px)/1.2 Cinzel,Georgia,serif;letter-spacing:.06em;text-shadow:0 2px 14px #000');
+  g.innerHTML = '<img src="../media/emblem.svg" alt="" style="width:clamp(84px,16vmin,140px);filter:drop-shadow(0 0 26px rgba(255,170,60,.7))"><span>TAP TO BEGIN ⚔️</span><small style="font:500 14px Poppins,system-ui,sans-serif;color:#e9dcc2;letter-spacing:.02em;text-shadow:none">Narrator and character voices on · sound ' + (site.mute ? 'muted' : 'on') + '</small>';
+  const go = () => { gateTapped = true; try { W.WarSor.audio.init(); const c = W.WarSor.audio.ctx; if (c && c.state !== 'running') c.resume(); } catch (e) {}
+    try { const a = new W.Audio(); a.muted = true; a.play().catch(() => {}); } catch (e) {}   // warm the media element path inside the gesture
+    g.remove(); drive(); };
+  g.addEventListener('click', go, { once: true }); d.body.appendChild(g);
 }
 function minimize(fromHash) {
   if (stage.classList.contains('hidden')) return;
